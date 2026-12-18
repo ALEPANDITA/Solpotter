@@ -49,7 +49,7 @@ function draw(){g.save();g.clearRect(0,0,W,H);if(M=='load'){g.fillStyle='#0b0724
  g.fillStyle='rgba(255,214,107,.5)';for(let i=0;i<28;i++){g.fillRect((i*137+T*14*(1+i%3))%W,(i*91+Math.sin(T+i)*30+T*(6+i%5)*-1+H*3)%H,3,3)}
  if(M=='title'){spr('sol_idle',300,470,330);spr('ale_idle',650,470,270);title()}
  else if(M=='end'){spr('sol_cry',320,500,320);spr('ale_party',640,500,290);endScr()}
- else{const D=G&&G.type=='D',drgAfter=S.after&&qi>=S.seq.length-6;
+ else{const D=G&&G.type=='D',drgAfter=S.after&&S.seq.findIndex(o=>Array.isArray(o)&&o[1].startsWith(S.after))<qi;
   S.ch.forEach(([id,an,x,h])=>{if(id=='drg'&&drgAfter)return;let X=x*W;if(D&&id=='sol')X=LN[G.lane];if(id=='drg'&&G&&G.type=='M')X+=Math.sin(T*30)*5;spr(SP[id][an],X,id=='drg'?480:495,h)});
   if(G)game();dlg()}
  fx.forEach(p=>{g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)});g.globalAlpha=1;
