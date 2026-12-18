@@ -1,0 +1,1 @@
+const A={"sol_walk": [310, 252], "sol_idle": [271, 309], "drg": [309, 309], "prof": [287, 298], "sol_cry": [208, 240], "ale_wave": [230, 239], "ale_idle": [206, 224], "ale_spell": [230, 239], "ale_party": [230, 239]};
