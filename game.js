@@ -19,7 +19,7 @@ function mute(){muted=!muted;track(curTrack)}
 function save(){try{const v=parseInt(localStorage.getItem('sa'));return isNaN(v)?-1:v}catch(e){return -1}}
 function next(){const S=STORY[si];if(qi>=S.seq.length){si+1<STORY.length?scene(si+1):(M='end',track('theme'));return}
  cur=S.seq[qi++];if(Array.isArray(cur)){M='seq';txt=cur[1];ty=0;if(cur[2]=='shake')shake=.8;if((cur[2]||'').startsWith('item:'))got(cur[2].slice(5))}else{M='game';G={...cur,t:0,n:0,v:0,it:[],lane:1,k:0,r:0,fails:0};if(G.mode=='static')G.pos.forEach((p,i)=>G.it.push({x:p[0],y:p[1],e:G.em[i%G.em.length]}));if(G.mode=='drift')for(let i=0;i<G.need+1;i++)spawn();if(G.txt)say(G.txt)}}
-function spawn(){const m=G.mode,e=[].concat(G.em)[Math.random()*G.em.length|0];G.it.push(m=='fall'?{x:120+Math.random()*720,y:-30,vx:0,vy:150,e}:m=='star'?{x:W+20,y:40+Math.random()*160,vx:-300,vy:150,e}:{x:80+Math.random()*800,y:140+Math.random()*200,vx:(Math.random()-.5)*70,vy:(Math.random()-.5)*50,e})}
+function spawn(){const m=G.mode,E=[].concat(G.em),e=E[Math.random()*E.length|0];G.it.push(m=='fall'?{x:120+Math.random()*720,y:-30,vx:0,vy:150,e}:m=='star'?{x:W+20,y:40+Math.random()*160,vx:-300,vy:150,e}:{x:80+Math.random()*800,y:140+Math.random()*200,vx:(Math.random()-.5)*70,vy:(Math.random()-.5)*50,e})}
 function win(){burst(W/2,260,'#ffd66b',60);tone(784,.5,.08);tone(1046,.7,.06);G=null;setTimeout(next,700)}
 // ---- input
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
