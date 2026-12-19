@@ -47,7 +47,7 @@ function upd(dt){if(paused)return;AN.forEach(a=>a.t+=dt);shake=Math.max(0,shake-
  if(t=='H'&&down){G.v=Math.min(1,G.v+dt*(G.blow?.35:.6));if(G.blow&&G.v>=1){G.v=0;burst(480,240,'#ffd66b',90);burst(480,240,'#fff',50);win()}}
  if(t=='D'){G.k+=dt;if(G.k>.8){G.k=0;G.it.push({l:Math.random()*3|0,y:-30})}G.it.forEach(o=>{o.y+=290*dt;if(o.y>380&&o.y<470&&o.l==G.lane&&!o.d){o.d=1;shake=.3;G.t=Math.max(0,G.t-2.5);say('¡La magia de la amistad te protege!');burst(LN[G.lane],420,'#ff9b3d',30)}});G.it=G.it.filter(o=>o.y<H);if(G.t>=G.time)win()}
  if(t=='S'){G.r=125*(1-(G.t%1.5)/1.5)}
- if(t=='M'){G.v=Math.max(0,G.v-dt*.12)}if(t=='L'){if(G.ph==1){G.ty+=dt*20;if(Math.random()<.15)fx.push({x:rn(100,860),y:H,vx:0,vy:-45,l:2.5,c:'#ffd66b',s:3,g:0})}if(G.ph==2){G.t2+=dt;if(G.t2*12>=16)G.ph=1}}}
+ if(t=='M'){G.v=Math.max(0,G.v-dt*.12)}if(t=='L'){if(G.ph==1){G.ty+=dt*20;if(Math.random()<.15)fx.push({x:rn(100,860),y:H,vx:0,vy:-45,l:2.5,c:'#ffd66b',s:3,g:0})}if(G.ph==2){G.t2+=dt;if(G.t2*8>=16)G.ph=1}}}
 const LN=[300,480,660];
 function draw(){g.save();g.clearRect(0,0,W,H);if(M=='load'){g.fillStyle='#0b0724';g.fillRect(0,0,W,H);g.fillStyle='#ffd66b';g.font='bold 26px monospace';g.textAlign='center';g.fillText('Cargando magia...',W/2,H/2);g.restore();return}
  if(shake>0)g.translate((Math.random()-.5)*14*shake,(Math.random()-.5)*14*shake);
@@ -75,7 +75,7 @@ function game(){const t=G.type;
  if(t=='S'){g.strokeStyle='#7dff9b';g.lineWidth=5;g.beginPath();g.arc(430,300,G.r,0,6.28);g.stroke();g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(430,300,30,0,6.28);g.stroke();g.fillStyle='#fff';g.font='18px monospace';g.textAlign='center';g.fillText(G.n+'/'+G.need,430,300)}
  if(t=='L'){g.fillStyle='rgba(5,3,15,.82)';g.fillRect(0,0,W,H);
  if(G.ph==0){if(A.ale_letter)spr('ale_letter',480,500,340);else{g.font='120px serif';g.textAlign='center';g.fillText('✉️',480,300+Math.sin(T*3)*8)}g.fillStyle='#ffd66b';g.font='bold 20px monospace';g.textAlign='center';g.fillText('Toca para abrir la carta',480,H-24)}
- else if(G.ph==2)spr('sobre',480,500,340,0,Math.min(15,G.t2*12|0));
+ else if(G.ph==2)spr('sobre',480,500,340,0,Math.min(15,G.t2*8|0));
  else{const pg=LETTER[Math.min(G.p,LETTER.length-1)];g.fillStyle='#f3e3b8';g.fillRect(140,34,680,420);g.strokeStyle='#a8791f';g.lineWidth=6;g.strokeRect(140,34,680,420);g.fillStyle='#4a2f10';g.font='italic 23px monospace';g.textAlign='left';wrap(pg.slice(0,G.ty|0),610).forEach((l,i)=>g.fillText(l,176,84+i*30));g.font='13px monospace';g.textAlign='center';g.fillStyle='#8a6a2a';g.fillText((G.p+1)+'/'+LETTER.length+(G.ty>=pg.length?'   toca para continuar ▶':''),480,442)}}
  if(t=='U'){g.font='110px serif';g.textAlign='center';g.globalAlpha=.8+.2*Math.sin(T*4);g.fillText('🎁',480,330);g.globalAlpha=1}
  if(t=='B'){const p=G.pages[Math.min(G.p,G.pages.length-1)];g.fillStyle='rgba(10,6,30,.92)';g.fillRect(100,44,760,350);g.strokeStyle='#ffd66b';g.lineWidth=4;g.strokeRect(100,44,760,350);g.save();g.beginPath();g.rect(116,60,728,260);g.clip();g.drawImage(IM['bg'+p[0]],116,60,728,260);p[1].forEach(([id,an,x,h])=>spr(SP[id][an],x,312,h));g.restore();g.fillStyle='#fff';g.font='italic 19px monospace';g.textAlign='center';wrap(p[2],700).forEach((l,i)=>g.fillText(l,480,348+i*24));g.fillStyle='#ffd66b';g.font='12px monospace';g.fillText('toca para pasar la página ▶  '+(Math.min(G.p,G.pages.length-1)+1)+'/'+G.pages.length,480,384)}
