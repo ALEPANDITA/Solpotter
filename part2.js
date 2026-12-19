@@ -1,6 +1,6 @@
 // HISTORIA MAESTRA v2: capítulos 5 a 9 (guion completo)
 Object.assign(ITEMS,{flower:['🌼','Una flor dorada que emite una pequeña luz. Alepanda dijo que parece una estrella que decidió crecer en la tierra.'],gflower:['🌸','Una flor luminosa con forma de estrella. Regalo de Jimin: incluso en los días oscuros siempre hay una pequeña luz.'],amulet:['🧿','Un amuleto de protección. Regalo de Jungkook: eres mucho más fuerte de lo que crees.'],diary:['📓','Un diario mágico de páginas infinitas. Regalo de Suga, para escribir las cosas buenas que te suceden.'],book:['📖','El libro de recuerdos que Alepanda preparó para ti.']});
-END_TEXT.length=0;END_TEXT.push('SOL & ALEPANDA','EL CUMPLEAÑOS DE UNA ESTRELLA','«Continuará...»');
+END_TEXT.length=0;END_TEXT.push('SOL & ALEPANDA','EL CUMPLEAÑOS DE UNA ESTRELLA','FIN ✨','Una estrella, dos amigos y una promesa que durará para siempre.');
 const PG=[[1,[['sol','idle',330,220],['ale','idle',560,200]],'El día en que Sol y Alepanda se conocieron frente a la academia.'],
 [1,[['jimin','idle',300,200],['jungkook','idle',480,200],['suga','idle',660,200]],'Los primeros estudiantes que encontraron en el vestíbulo.'],
 [2,[['sol','idle',280,220],['ale','idle',480,200],['prof','idle',700,210]],'La primera clase de magia.'],
