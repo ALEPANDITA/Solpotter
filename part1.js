@@ -69,7 +69,7 @@ const P1=[
  n('Jungkook se ríe.'),
  jk('Bueno, espero que nos encontremos otra vez. Suelo practicar por aquí.'),so('¡Claro!'),
  n('Durante la exploración, Sol encuentra algo brillando entre los libros.'),
- {type:'T',mode:'static',em:['🔖'],pos:[[620,300]],need:1,txt:'Hay algo brillante entre los libros. ¡Tócalo!'},
+ {type:'T',mode:'static',em:['🔖'],pos:[[475,340]],need:1,txt:'Hay algo brillante entre los libros. ¡Tócalo!'},
  al('¡Mira eso! Parece que estaba esperando a que alguien lo encontrara.'),
  n('Un separador dorado con una pequeña estrella.','item:mark'),
  so('Es muy bonito.'),al('Creo que combina contigo.'),so('¿Conmigo?'),
