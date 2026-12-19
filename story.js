@@ -2,6 +2,8 @@
 // Personaje = [id, animación, posición x (0-1), alto en px]
 const END_TEXT=['Feliz cumpleaños, Sol ✨','(Aquí va tu dedicatoria personal)','Una estrella, dos amigos y una promesa que durará para siempre.'];
 const S=(a,b,fx)=>[a,b,fx];
+// ✉️ LA CARTA: cada texto es una página (máx. ~350 caracteres). Aquí pondremos la carta de Alepanda.
+const LETTER=['Querida Sol: aquí irá la carta que Alepanda escribió para ti, con todos los momentos que vivieron juntos.','Con todo mi cariño, Alepanda 🐼'];
 const STORY=[
 {bg:1,t:'Un nuevo comienzo',ch:[['sol','walk',.3,300],['ale','idle',.72,250]],seq:[
  S('','En un mundo donde la magia forma parte de la vida, existía una antigua academia donde jóvenes de todos los rincones aprendían los secretos de los hechizos.'),
