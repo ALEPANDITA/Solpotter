@@ -25,8 +25,20 @@ jobs:
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
+      - name: Espejo de Maven
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'GRADLE'
+          allprojects {
+            def fix = { r -> if (r instanceof MavenArtifactRepository && r.url.toString().contains('repo.maven.apache.org')) { r.url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } }
+            buildscript.repositories.all(fix)
+            repositories.all(fix)
+          }
+          GRADLE
       - name: Compilar
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          cd android && chmod +x gradlew
+          for i in 1 2 3; do ./gradlew assembleDebug --no-daemon && exit 0; echo "Reintento $i"; sleep 60; done; exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: sol-y-alepanda-apk
