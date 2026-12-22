@@ -2,6 +2,8 @@
 // Personaje = [id, animación, posición x (0-1), alto en px]
 const END_TEXT=['Feliz cumpleaños, Sol ✨','(Aquí va tu dedicatoria personal)','Una estrella, dos amigos y una promesa que durará para siempre.'];
 const S=(a,b,fx)=>[a,b,fx];
+// 🎵 CANCIONES del reproductor ♪ (nombre, archivo dentro de la carpeta audio). Agrega las tuyas aquí.
+const SONGS=[['Tema principal','audio/theme.mp3'],['Capítulo 1','audio/s1.mp3'],['Capítulo 2','audio/s2.mp3'],['Capítulo 3','audio/s3.mp3'],['Capítulo 4','audio/s4.mp3'],['Capítulo 5','audio/s5.mp3'],['Capítulo 6','audio/s6.mp3'],['Capítulo 7','audio/s7.mp3'],['Capítulo 8','audio/s8.mp3'],['Capítulo 9','audio/s9.mp3'],['La carta','audio/carta.mp3'],['Canción extra 1','audio/extra1.mp3'],['Canción extra 2','audio/extra2.mp3'],['Canción extra 3','audio/extra3.mp3']];
 // ✉️ LA CARTA: cada texto es una página (máx. ~350 caracteres). Aquí pondremos la carta de Alepanda.
 const LETTER=['Querida Sol: aquí irá la carta que Alepanda escribió para ti, con todos los momentos que vivieron juntos.','Con todo mi cariño, Alepanda 🐼'];
 const STORY=[
