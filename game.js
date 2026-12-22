@@ -58,7 +58,7 @@ function draw(){g.save();g.clearRect(0,0,W,H);if(M=='load'){g.fillStyle='#0b0724
  if(M=='title'){spr('sol_idle',140,480,340);spr('ale_idle',830,480,280);title()}
  else if(M=='end'){spr('sol_cry',320,500,320);spr('ale_party',640,500,290);endScr()}
  else{const D=G&&G.type=='D',drgAfter=S.after&&S.seq.findIndex(o=>Array.isArray(o)&&o[1].startsWith(S.after))<qi;
-  S.ch.forEach(([id,an,x,h,sh])=>{if(id=='drg'&&drgAfter&&!CA.drg)return;if(sh){const k=S.seq.findIndex(o=>Array.isArray(o)&&o[1].startsWith(sh));if(!(k>=0&&k<qi))return}let X=x*W;if(D&&id=='sol')X=LN[G.lane];if(id=='drg'&&G&&G.type=='M')X+=Math.sin(T*30)*5;{const yb=id=='drg'?480:495,c=CA[id];if(c)charFX(c,SP[id][an],X,yb,h);else spr(SP[id][an],X,yb,h)}});
+  S.ch.forEach(([id,an,x,h,sh])=>{if(id=='drg'&&drgAfter&&!CA.drg)return;if(sh){const k=S.seq.findIndex(o=>Array.isArray(o)&&o[1].startsWith(sh));if(!(k>=0&&k<qi))return}let X=x*W;if(D&&id=='sol')X=LN[G.lane];if(id=='drg'&&G&&G.type=='M')X+=Math.sin(T*30)*5;{const yb=id=='drg'?480:495,c=CA[id];if(c)charFX(c,SP[id][an],X,yb,h,id);else spr(SP[id][an],X,yb,h)}});
   drawAN();if(G)game();dlg()}
  fx.forEach(p=>{g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)});g.globalAlpha=1;
  if(M!='title'&&M!='end'){g.fillStyle='rgba(10,6,30,.6)';g.fillRect(0,0,W,34);g.fillStyle='#ffd66b';g.font='bold 16px monospace';g.textAlign='left';g.fillText('❚❚',10,23);g.fillText('✦ '+(si+1)+'/'+STORY.length+'  '+S.t,56,23);g.font='26px serif';g.textAlign='right';INV.forEach((k,i)=>g.fillText(ITEMS[k][0],W-14-i*46,27));if(M=='seq'&&msgT>0){g.fillStyle='rgba(10,6,30,.88)';g.fillRect(140,60,680,48);g.fillStyle='#fff';g.font='bold 18px monospace';g.textAlign='center';g.fillText(msg,W/2,90)}}
@@ -96,7 +96,7 @@ function drawBtns(){btns().forEach(b=>{g.fillStyle='rgba(20,10,60,.92)';g.fillRe
 const rn=(a,b)=>a+Math.random()*(b-a);
 function who(id,dx=0,dy=0){const S=STORY[si],c=S.ch.find(o=>o[0]==id)||S.ch[0];return[c[2]*W+dx,495-c[3]*.55+dy]}
 function em(x,y,c,n,s,l,gr,sz){for(let i=0;i<n;i++){const a=rn(0,6.28),v=rn(s*.3,s);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:l||1,c,s:sz||rn(3,6),g:gr})}}
-function cast(k){const sf={lumos:'magic',orb:'magic',smoke:'poof',shield:'ding',natura:'magic',union:'magic',star:'boom',petals:'sparkle',bolt:'zap',const:'sparkle',wish:'magic',vanish:'boom'}[k];if(sf)sfx(sf);const[sx,sy]=who('sol',-50,-40),[ax,ay]=who('ale',60,-50),A1=o=>AN.push({t:0,d:1.2,...o}),Y='#ffd66b',G2='#7dff9b';
+function cast0(k){const sf={lumos:'magic',orb:'magic',smoke:'poof',shield:'ding',natura:'magic',union:'magic',star:'boom',petals:'sparkle',bolt:'zap',const:'sparkle',wish:'magic',vanish:'boom'}[k];if(sf)sfx(sf);const[sx,sy]=who('sol',-50,-40),[ax,ay]=who('ale',60,-50),A1=o=>AN.push({t:0,d:1.2,...o}),Y='#ffd66b',G2='#7dff9b';
  if(k=='lumos'){A1({k:'orb',x:sx,y:sy,r:24,c:Y,up:110,d:2.2});A1({k:'ring',x:sx,y:sy,r:130,c:'#fff3a0'});em(sx,sy,Y,40,200,1.3,-30);tone(880,.6,.06)}
  if(k=='orb'){A1({k:'orb',x:sx,y:sy,r:30,c:Y,up:0,d:2.4});A1({k:'ring',x:sx,y:sy,r:150,c:'#fff3a0'});em(sx,sy,Y,50,220,1.4,-20);tone(990,.6,.06)}
  if(k=='smoke'){A1({k:'puff',x:ax-30,y:ay,d:1.8});em(ax,ay,'#8fd18f',35,140,1.5,-25,7);tone(180,.4,.06)}
@@ -110,7 +110,8 @@ function cast(k){const sf={lumos:'magic',orb:'magic',smoke:'poof',shield:'ding',
  if(k=='const'){const[x,y]=who('suga',-150,-70);A1({k:'const',x,y,d:3.2});em(x,y,'#9aa8ff',25,90,2,-15,4);tone(520,.7,.05)}
  if(k=='wish'){A1({k:'star',x:480,y:200,r:170,d:2.2});A1({k:'ring',x:480,y:200,r:300,c:Y,d:1.6});em(480,200,Y,90,340,2,-40,5);tone(1046,1,.08)}}
 function drawAN(){AN.forEach(a=>{const p=Math.min(1,a.t/a.d),al=p<.5?1:Math.max(0,2-2*p);g.save();g.globalAlpha=al;
- if(a.k=='ring'){g.strokeStyle=a.c;g.lineWidth=4;g.beginPath();g.arc(a.x,a.y,a.r*p+8,0,6.28);g.stroke()}
+ if(a.k=='sheet'){g.globalAlpha=p>.9?(1-p)*10:1;spr(a.n,a.x,a.y+a.h/2,a.h,0,Math.min(15,p*16|0))}
+ else if(a.k=='ring'){g.strokeStyle=a.c;g.lineWidth=4;g.beginPath();g.arc(a.x,a.y,a.r*p+8,0,6.28);g.stroke()}
  else if(a.k=='pop'){g.font=(62+80*p)+'px serif';g.textAlign='center';g.fillText(a.e,a.x,a.y+21);for(let i=0;i<8;i++){const an=i*.785;g.fillStyle='#fff3a0';g.fillRect(a.x+Math.cos(an)*(30+70*p),a.y+Math.sin(an)*(30+70*p),6,6)}}
  else if(a.k=='orb'){const r=a.r*(.5+.5*Math.min(1,p*3)),y=a.y-p*a.up,gr=g.createRadialGradient(a.x,y,2,a.x,y,r*2);gr.addColorStop(0,'#fff');gr.addColorStop(.35,a.c);gr.addColorStop(1,'rgba(255,214,107,0)');g.fillStyle=gr;g.beginPath();g.arc(a.x,y,r*2,0,6.28);g.fill();for(let i=0;i<6;i++){const an=a.t*4+i*1.05;g.fillStyle='#fff8c8';g.fillRect(a.x+Math.cos(an)*r*1.6,y+Math.sin(an)*r*1.6,4,4)}}
  else if(a.k=='puff'){for(let i=0;i<5;i++){g.fillStyle='rgba(120,200,120,.5)';g.beginPath();g.arc(a.x+Math.cos(i*1.3)*35*p,a.y-30*p-i*6,18+34*p,0,6.28);g.fill()}}
@@ -142,11 +143,11 @@ function drawBubble(){if(M=='load')return;g.save();g.setTransform(1,0,0,1,0,0);c
 
 // ---- sonidos (sintetizados) y animaciones de personajes
 let CA={},flash=0;
-function canim(id,k,d){CA[id]={k,t:0,d:d||({fall:1.4,hop:.7,shake:.7,slide:.9,die:2.8}[k]||1)}}
-function charFX(c,n,X,yb,h){const p=c.t/c.d;let dx=0,dy=0,r=0,sc=1,al=1;
+function canim(id,k,d){CA[id]={k,t:0,d:d||({fall:1.4,hop:.7,shake:.7,slide:.9,die:2.8,roar:1.6,fire:1.6,cast:1.6}[k]||1)}}
+function charFX(c,n,X,yb,h,id){const p=c.t/c.d;let dx=0,dy=0,r=0,sc=1,al=1;const SH={fall:['ale_fall','ale'],cast:['sol_cast','sol'],die:['drg_die','drg'],roar:['drg_roar','drg'],fire:['drg_fire','drg']}[c.k];if(SH&&A[SH[0]]&&id==SH[1]){g.save();g.translate(X,yb);spr(SH[0],0,0,h,0,Math.min(15,p*16|0));g.restore();return}
  if(c.k=='fall'){if(p<.3){r=1.5*p/.3;dy=-35*Math.sin(p/.3*3.14)}else if(p<.75){r=1.5;dy=-7*Math.abs(Math.sin((p-.3)*16))*(1-p)}else r=1.5*(1-(p-.75)/.25)}
  else if(c.k=='hop')dy=-55*Math.abs(Math.sin(p*6.28));
- else if(c.k=='shake')dx=Math.sin(p*70)*9*(1-p);
+ else if(c.k=='shake'||c.k=='roar'||c.k=='fire')dx=Math.sin(p*70)*9*(1-p);
  else if(c.k=='slide'){dx=(X<W/2?-1:1)*(1-p)*(1-p)*330;al=Math.min(1,p*3)}
  else if(c.k=='die'){sc=1-p*p*.8;al=p<.5?(Math.floor(p*34)%2?1:.3):1-(p-.5)/.5;dx=Math.sin(p*90)*12*(1-p)}
  g.save();g.translate(X+dx,yb+dy);g.rotate(r);g.scale(sc,sc);g.globalAlpha*=Math.max(0,al);spr(n,0,0,h);g.restore()}
@@ -167,3 +168,8 @@ function sfx(k){try{({
  ding:()=>{tone(1046,.4,.07);setTimeout(()=>tone(1568,.5,.06),90)},
  unlock:()=>{sl(300,700,.1,.1,'square');setTimeout(()=>sfx('magic'),150)},
  page:()=>nz(.18,.08,3000,800)}[k]||(()=>{}))()}catch(e){}}
+
+// ---- hojas de efectos hechas en pixel art (si existen en assets, reemplazan al efecto del juego)
+const FXP={lumos:'sol',orb:'sol',union:'sol',smoke:'ale',shield:'ale',natura:'ale',star:'c',vanish:'drg',petals:'jimin',bolt:'jungkook',const:'suga',wish:'c'},FXH={lumos:240,orb:260,union:300,smoke:260,shield:320,natura:520,star:540,vanish:460,petals:280,bolt:320,const:280,wish:540};
+function cast(k){const n0=AN.length;cast0(k);const n='fx_'+k;if(A[n]){AN.length=n0;const[x,y]=FXP[k]=='c'?[480,260]:who(FXP[k],0,-20);AN.push({k:'sheet',n,x,y,h:FXH[k]||300,t:0,d:1.7})}
+ if(A.sol_cast&&(k=='lumos'||k=='orb'||k=='union'))canim('sol','cast',1.6)}
