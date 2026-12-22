@@ -153,7 +153,7 @@ const P2=[
  su('Y yo estaba leyendo... aunque con tanto ruido era imposible.'),
  n('Después de un rato, todos se reúnen alrededor del pastel.'),
  al('Antes de comer, tienes que pedir un deseo.'),
- {type:'T',mode:'static',em:['🕯️'],pos:[[410,255],[445,240],[480,235],[515,240],[550,255]],need:5,txt:'Enciende las velas del pastel'},
+ {type:'T',mode:'static',em:['🕯️'],pos:[[410,255],[445,240],[480,235],[515,240],[550,255]],need:5,any:1,txt:'Toca la pantalla para encender las velas del pastel'},
  n('Sol junta las manos y cierra los ojos. Las velas iluminan suavemente su rostro.'),
  {type:'H',blow:1,cast:'wish',txt:'Mantén presionado para soplar las velas y pedir tu deseo'},
  n('Sol sopla las velas. La música se vuelve cálida y alegre. Aparecen estrellas y pequeñas partículas mágicas alrededor de todos.'),
