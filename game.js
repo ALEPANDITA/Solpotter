@@ -173,3 +173,6 @@ function sfx(k){try{({
 const FXP={lumos:'sol',orb:'sol',union:'sol',smoke:'ale',shield:'ale',natura:'ale',star:'c',vanish:'drg',petals:'jimin',bolt:'jungkook',const:'suga',wish:'c'},FXH={lumos:240,orb:260,union:300,smoke:260,shield:320,natura:520,star:540,vanish:460,petals:280,bolt:320,const:280,wish:540};
 function cast(k){const n0=AN.length;cast0(k);const n='fx_'+k;if(A[n]){AN.length=n0;let[x,y]=FXP[k]=='c'?[480,260]:who(FXP[k],0,-20);if(k=='natura'){x=(who('ale',0,0)[0]+who('drg',0,0)[0])/2;y=495-(FXH.natura||520)/2+10}AN.push({k:'sheet',n,x,y,h:FXH[k]||300,t:0,d:1.7})}
  if(A.sol_cast&&(k=='lumos'||k=='orb'||k=='union'))canim('sol','cast',1.6)}
+
+// ---- divide textos largos en varias cajas de diálogo (máx. ~190 letras)
+STORY.forEach(s=>{const o=[];s.seq.forEach(l=>{if(Array.isArray(l)&&l[1].length>190){const ps=l[1].match(/[^.!?…]+[.!?…]+[»”)]?\s*|[^.!?…]+$/g)||[l[1]];let c='';const out=[];ps.forEach(p=>{if((c+p).length>190&&c){out.push(c.trim());c=''}c+=p});if(c.trim())out.push(c.trim());out.forEach((t,i)=>o.push(i?[l[0],t]:[l[0],t,l[2]]))}else o.push(l)});s.seq=o});

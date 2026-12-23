@@ -191,4 +191,4 @@ const P2=[
  n('A veces, los regalos más importantes no son los que se pueden guardar en una caja.'),
  n('Son los momentos, las personas y las pequeñas cosas que hacen que cada día se convierta en un recuerdo inolvidable.'),
  n('Y aquella noche, bajo un cielo lleno de estrellas, Sol descubrió que su aventura apenas estaba comenzando.')]}];
-STORY.splice(4,4,...P2);
+STORY.push(...P2.slice(1)); // capítulos 6-9 (versión anterior) hasta la siguiente entrega
