@@ -13,7 +13,7 @@ setInterval(()=>{if(synth&&!muted&&!mpause)tone(N[Math.random()*6|0]/(Math.rando
 // ---- helpers
 const burst=(x,y,c,n=24)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*220;fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:1,c,s:3+Math.random()*5})}};
 const say=m=>{msg=m;msgT=2.2};
-function spr(n,x,yb,h,ox=0,fr){const[cw,ch]=A[n],f=fr==null?(T*8|0)%16:fr,k=h/ch;g.drawImage(IM[n],(f%4)*cw,(f>>2)*ch,cw,ch,x-cw*k/2+ox,yb-h,cw*k,h)}
+function spr(n,x,yb,h,ox=0,fr){const[cw,ch,sc,oxf]=A[n],f=fr==null?(T*8|0)%16:fr,H2=h*(sc||1),k=H2/ch;g.drawImage(IM[n],(f%4)*cw,(f>>2)*ch,cw,ch,x-cw*k/2+(oxf||0)*cw*k+ox,yb-H2,cw*k,H2)}
 function wrap(s,w){const o=[];let l='';for(const t of s.split(' ')){if(g.measureText(l+t).width>w){o.push(l);l=''}l+=t+' '}o.push(l);return o}
 function scene(i){si=i;qi=0;fade=1;M='seq';gone={};AN=[];CA={};flash=0;STORY[i].ch.forEach(c=>{if(!c[4])canim(c[0],'slide')});try{localStorage.setItem('sa',i)}catch(e){}track('s'+(i+1));next()}
 function go(i){INV=[];for(let j=0;j<i;j++)STORY[j].seq.forEach(o=>{if(Array.isArray(o))(o[2]||'').split('|').filter(f=>f.startsWith('item:')).forEach(f=>INV.push(f.slice(5)))});scene(i)}
@@ -171,5 +171,5 @@ function sfx(k){try{({
 
 // ---- hojas de efectos hechas en pixel art (si existen en assets, reemplazan al efecto del juego)
 const FXP={lumos:'sol',orb:'sol',union:'sol',smoke:'ale',shield:'ale',natura:'ale',star:'c',vanish:'drg',petals:'jimin',bolt:'jungkook',const:'suga',wish:'c'},FXH={lumos:240,orb:260,union:300,smoke:260,shield:320,natura:520,star:540,vanish:460,petals:280,bolt:320,const:280,wish:540};
-function cast(k){const n0=AN.length;cast0(k);const n='fx_'+k;if(A[n]){AN.length=n0;const[x,y]=FXP[k]=='c'?[480,260]:who(FXP[k],0,-20);AN.push({k:'sheet',n,x,y,h:FXH[k]||300,t:0,d:1.7})}
+function cast(k){const n0=AN.length;cast0(k);const n='fx_'+k;if(A[n]){AN.length=n0;let[x,y]=FXP[k]=='c'?[480,260]:who(FXP[k],0,-20);if(k=='natura'){x=(who('ale',0,0)[0]+who('drg',0,0)[0])/2;y=495-(FXH.natura||520)/2+10}AN.push({k:'sheet',n,x,y,h:FXH[k]||300,t:0,d:1.7})}
  if(A.sol_cast&&(k=='lumos'||k=='orb'||k=='union'))canim('sol','cast',1.6)}
