@@ -2,8 +2,8 @@
 // Personaje = [id, animación, posición x (0-1), alto en px]
 const END_TEXT=['Feliz cumpleaños, Sol ✨','(Aquí va tu dedicatoria personal)','Una estrella, dos amigos y una promesa que durará para siempre.'];
 const S=(a,b,fx)=>[a,b,fx];
-// 🎵 CANCIONES del reproductor ♪ (nombre, archivo dentro de la carpeta audio). Agrega las tuyas aquí.
-const SONGS=[['Tema principal (menú)','audio/theme.mp3'],['1. Un nuevo comienzo','audio/s1.mp3'],['2. Los primeros hechizos','audio/s2.mp3'],['3. Dos amigos inseparables','audio/s3.mp3'],['4. Una noche bajo las estrellas','audio/s4.mp3'],['5. El día especial','audio/s5.mp3'],['6. El despertar del dragón','audio/s6.mp3'],['7. La última batalla','audio/s7.mp3'],['8. El regalo de una estrella','audio/s8.mp3'],['9. La caja de los recuerdos','audio/s9.mp3'],['10. Más allá de las estrellas','audio/s10.mp3'],['La carta de Alepanda','audio/carta.mp3'],['Canción extra 1','audio/extra1.mp3'],['Canción extra 2','audio/extra2.mp3'],['Canción extra 3','audio/extra3.mp3']];
+// 🎵 CANCIONES: suenan en orden, una tras otra, durante todo el juego (nombre que se muestra, archivo en la carpeta audio).
+const SONGS=[['Canción 1','audio/musica1.mp3'],['Canción 2','audio/musica2.mp3'],['Canción 3','audio/musica3.mp3'],['Canción 4','audio/musica4.mp3'],['Canción 5','audio/musica5.mp3'],['Canción 6','audio/musica6.mp3']];
 // ✉️ LA CARTA: cada texto es una página (máx. ~350 caracteres). Aquí pondremos la carta de Alepanda.
 const LETTER=['Querida Sol: aquí irá la carta que Alepanda escribió para ti, con todos los momentos que vivieron juntos.','Con todo mi cariño, Alepanda 🐼'];
 const STORY=[
