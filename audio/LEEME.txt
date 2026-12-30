@@ -1,0 +1,20 @@
+CARPETA DE CANCIONES
+
+Pon aqui tus archivos .mp3 con ESTOS nombres exactos (en minusculas):
+
+theme.mp3  -> menu de inicio
+s1.mp3     -> Capitulo 1: Un nuevo comienzo
+s2.mp3     -> Capitulo 2: Los primeros hechizos
+s3.mp3     -> Capitulo 3: Dos amigos inseparables
+s4.mp3     -> Capitulo 4: Una noche bajo las estrellas
+s5.mp3     -> Capitulo 5: El día especial
+s6.mp3     -> Capitulo 6: El despertar del dragón
+s7.mp3     -> Capitulo 7: La última batalla
+s8.mp3     -> Capitulo 8: El regalo de una estrella
+s9.mp3     -> Capitulo 9: La caja de los recuerdos
+s10.mp3     -> Capitulo 10: Más allá de las estrellas
+carta.mp3  -> cuando Sol lee la carta de Alepanda
+extra1.mp3, extra2.mp3, extra3.mp3 -> canciones extra para el reproductor (nota musical)
+
+Si falta alguno, el juego usa una melodia suave en su lugar.
+Tip: mejor archivos .mp3 de 2 a 5 MB cada uno para que el juego no pese demasiado.
